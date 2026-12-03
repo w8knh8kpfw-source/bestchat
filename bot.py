@@ -151,8 +151,8 @@ async def create_application(request: Request):
         if len(photo_bytes) > 5 * 1024 * 1024:
             raise HTTPException(status_code=413, detail="Фото должно быть не больше 5 МБ")
         valid_signature = (
-            (photo_type == "image/jpeg" and photo_bytes.startswith(b"\\xff\\xd8\\xff")) or
-            (photo_type == "image/png" and photo_bytes.startswith(b"\\x89PNG\\r\\n\\x1a\\n")) or
+            (photo_type == "image/jpeg" and photo_bytes.startswith(b"\xff\\xd8\\xff")) or
+            (photo_type == "image/png" and photo_bytes.startswith(b"\x89PNG\\r\n\\x1a\n")) or
             (photo_type == "image/webp" and len(photo_bytes) >= 12 and photo_bytes[:4] == b"RIFF" and photo_bytes[8:12] == b"WEBP")
         )
         if not valid_signature:
@@ -169,13 +169,13 @@ async def create_application(request: Request):
     )
     application_id = row["id"]
     message = (
-        "📩 НОВАЯ ЗАЯВКА · NERIRKA#2\\n\\n"
-        f"Номер: #{application_id}\\n"
-        f"Имя: {first}\\n"
-        f"Фамилия: {last}\\n"
-        f"Отчество: {middle or 'не указано'}\\n"
-        f"Дата рождения: {birth.isoformat()}\\n"
-        f"Telegram: @{username}\\n\\n"
+        "📩 НОВАЯ ЗАЯВКА · NERIRKA#2\n\n"
+        f"Номер: #{application_id}\n"
+        f"Имя: {first}\n"
+        f"Фамилия: {last}\n"
+        f"Отчество: {middle or 'не указано'}\n"
+        f"Дата рождения: {birth.isoformat()}\n"
+        f"Telegram: @{username}\n\n"
         f"Рассмотрение: /approve {application_id} или /reject {application_id}"
     )
     try:
