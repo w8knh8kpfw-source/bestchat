@@ -1,5 +1,7 @@
 import os
 import re
+import base64
+import binascii
 import logging
 from datetime import date
 from typing import Any
@@ -75,6 +77,21 @@ async def notify_admin(message: str):
             "disable_web_page_preview": True,
         })
 
+async def notify_admin_photo(message: str, photo: bytes, filename: str, content_type: str):
+    admin = await get_admin()
+    if not admin or not admin["telegram_user_id"]:
+        return
+    async with httpx.AsyncClient(timeout=40) as client:
+        response = await client.post(
+            f"{TELEGRAM_API}/sendPhoto",
+            data={"chat_id": str(admin["telegram_user_id"]), "caption": message[:1024]},
+            files={"photo": (filename, photo, content_type)},
+        )
+        response.raise_for_status()
+        result = response.json()
+        if not result.get("ok"):
+            raise RuntimeError("Telegram photo delivery failed")
+
 def clean_text(value: Any, limit: int) -> str:
     if not isinstance(value, str):
         raise HTTPException(status_code=422, detail="Проверь заполнение полей")
@@ -115,6 +132,35 @@ async def create_application(request: Request):
     if data.get("consent") is not True:
         raise HTTPException(status_code=422, detail="Необходимо согласие на обработку данных")
 
+    photo_bytes = None
+    photo_type = ""
+    photo_name = "candidate-photo"
+    photo_encoded = data.get("photo_base64")
+    if photo_encoded:
+        if data.get("photo_consent") is not True:
+            raise HTTPException(status_code=422, detail="Необходимо отдельное согласие на отправку фотографии")
+        photo_type = data.get("photo_type", "")
+        if photo_type not in ("image/jpeg", "image/png", "image/webp"):
+            raise HTTPException(status_code=422, detail="Допустимы только JPG, PNG и WEBP")
+        if not isinstance(photo_encoded, str) or len(photo_encoded) > 7_000_000:
+            raise HTTPException(status_code=413, detail="Фото должно быть не больше 5 МБ")
+        try:
+            photo_bytes = base64.b64decode(photo_encoded, validate=True)
+        except (binascii.Error, ValueError):
+            raise HTTPException(status_code=422, detail="Не удалось прочитать фотографию")
+        if len(photo_bytes) > 5 * 1024 * 1024:
+            raise HTTPException(status_code=413, detail="Фото должно быть не больше 5 МБ")
+        valid_signature = (
+            (photo_type == "image/jpeg" and photo_bytes.startswith(b"\\xff\\xd8\\xff")) or
+            (photo_type == "image/png" and photo_bytes.startswith(b"\\x89PNG\\r\\n\\x1a\\n")) or
+            (photo_type == "image/webp" and len(photo_bytes) >= 12 and photo_bytes[:4] == b"RIFF" and photo_bytes[8:12] == b"WEBP")
+        )
+        if not valid_signature:
+            raise HTTPException(status_code=422, detail="Формат файла не совпадает с изображением")
+        raw_name = data.get("photo_name", "candidate-photo")
+        if isinstance(raw_name, str):
+            photo_name = raw_name.replace("\\\\", "/").split("/")[-1][:100] or "candidate-photo"
+
     row = await pool.fetchrow(
         """INSERT INTO candidate_applications
         (first_name,last_name,middle_name,birth_date,telegram_username)
@@ -122,17 +168,21 @@ async def create_application(request: Request):
         first, last, middle, birth, username
     )
     application_id = row["id"]
+    message = (
+        "📩 НОВАЯ ЗАЯВКА · NERIRKA#2\\n\\n"
+        f"Номер: #{application_id}\\n"
+        f"Имя: {first}\\n"
+        f"Фамилия: {last}\\n"
+        f"Отчество: {middle or 'не указано'}\\n"
+        f"Дата рождения: {birth.isoformat()}\\n"
+        f"Telegram: @{username}\\n\\n"
+        f"Рассмотрение: /approve {application_id} или /reject {application_id}"
+    )
     try:
-        await notify_admin(
-            "📩 НОВАЯ ЗАЯВКА · NERIRKA#2\n\n"
-            f"Номер: #{application_id}\n"
-            f"Имя: {first}\n"
-            f"Фамилия: {last}\n"
-            f"Отчество: {middle or 'не указано'}\n"
-            f"Дата рождения: {birth.isoformat()}\n"
-            f"Telegram: @{username}\n\n"
-            f"Рассмотрение: /approve {application_id} или /reject {application_id}"
-        )
+        if photo_bytes:
+            await notify_admin_photo(message, photo_bytes, photo_name, photo_type)
+        else:
+            await notify_admin(message)
     except Exception:
         log.exception("Could not notify the configured bot owner")
     return JSONResponse({"ok": True, "application_id": application_id}, status_code=201)
