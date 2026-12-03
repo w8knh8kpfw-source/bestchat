@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10151d">
+<title>Nerirka#2 — регистрация кандидата</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1017;--panel:#121b26;--line:#263544;--muted:#91a2b5;--text:#eef4fa;--accent:#a8e0c0;--accent2:#d4f4df}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#20352f 0,transparent 36%),radial-gradient(ellipse at 100% 20%,#1a2c43 0,transparent 34%),var(--bg);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);min-height:100vh}
+.wrap{max-width:1080px;margin:auto;padding:26px 22px 70px}.nav{display:flex;align-items:center;justify-content:space-between;padding:8px 0 54px}.brand{display:flex;gap:12px;align-items:center;font-weight:750;letter-spacing:.02em}.mark{width:38px;height:38px;border:1px solid #5b826e;border-radius:12px;display:grid;place-items:center;color:var(--accent);font-size:19px;background:#172820}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--muted);font-size:12px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;margin-bottom:44px}.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}.hero h1{font-size:clamp(42px,6vw,70px);line-height:1.02;letter-spacing:-.055em;margin:18px 0}.hero p{max-width:520px;color:var(--muted);font-size:17px}.visual{min-height:260px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#1a2a30,#111c28 65%);padding:26px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 28px 80px #0005}.orb{width:104px;height:104px;border-radius:50%;border:1px solid #7ba68b;display:grid;place-items:center;color:var(--accent);font-size:36px;box-shadow:0 0 60px #8cd3a322}.visual small{color:var(--muted)}.visual strong{font-size:21px;display:block;margin-top:7px}
+.layout{display:grid;grid-template-columns:.72fr 1.28fr;gap:18px}.aside,.formcard{border:1px solid var(--line);background:#101923eF;border-radius:22px;padding:24px}.aside h2{font-size:18px;margin:0 0 18px}.step{display:flex;gap:13px;margin:18px 0;color:var(--muted);font-size:14px}.num{width:27px;height:27px;flex:none;border:1px solid #456452;border-radius:50%;display:grid;place-items:center;color:var(--accent);font-size:12px}.aside .note{margin-top:28px;padding:14px;border-radius:14px;background:#17251f;color:#b5d8c1;font-size:12px}
+.formcard h2{margin:0;font-size:23px}.sub{margin:5px 0 23px;color:var(--muted);font-size:14px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field.full{grid-column:1/-1}label{display:block;font-size:12px;color:#b6c4d2;margin-bottom:7px}input{width:100%;background:#0b121a;border:1px solid #2b3b4b;border-radius:11px;padding:13px 14px;color:var(--text);font:inherit;outline:none}input:focus{border-color:#8bc5a2;box-shadow:0 0 0 3px #8bc5a21a}input::placeholder{color:#607184}.consent{display:flex;gap:11px;align-items:flex-start;margin:20px 0;color:var(--muted);font-size:12px}.consent input{width:17px;height:17px;margin-top:2px;accent-color:#9ad8b1}.consent a{color:var(--accent2)}button{width:100%;border:0;border-radius:12px;padding:14px 18px;background:var(--accent);color:#102017;font-weight:750;font-size:15px;cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}.hint{font-size:11px;color:#77899b;margin:12px 0 0}.status{display:none;margin-top:16px;padding:13px;border-radius:12px;background:#182b22;border:1px solid #365b46;color:#bfe8cc;font-size:13px}.footer{margin-top:26px;text-align:center;color:#65778a;font-size:11px}
+@media(max-width:760px){.wrap{padding:18px 15px 44px}.nav{padding-bottom:36px}.hero{grid-template-columns:1fr;gap:22px}.visual{min-height:190px}.layout{grid-template-columns:1fr}.aside{order:2}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="nav"><div class="brand"><div class="mark">N</div><span>NERIRKA<span style="color:var(--accent)">#2</span></span></div><span class="pill">КАНДИДАТСКИЙ ПОРТАЛ</span></header>
+<section class="hero"><div><div class="eyebrow">ОТКРЫТ НАБОР</div><h1>Твой следующий<br>шаг начинается здесь.</h1><p>Заполни короткую заявку на рассмотрение кандидатуры. После отправки команда свяжется с тобой через Telegram.</p></div><div class="visual"><div class="orb">N²</div><div><small>NERIRKA#2 · CANDIDATE ACCESS</small><strong>Заявка на вступление</strong></div></div></section>
+<section class="layout"><aside class="aside"><h2>Как проходит регистрация</h2><div class="step"><span class="num">01</span><span>Заполни основные данные в форме</span></div><div class="step"><span class="num">02</span><span>Подтверди согласие на обработку указанных данных</span></div><div class="step"><span class="num">03</span><span>Дождись связи с командой для дальнейших шагов</span></div><div class="note">Мы не запрашиваем фото, видео лица, сканы документов или биометрические данные через эту форму.</div></aside>
+<div class="formcard"><h2>Регистрация кандидата</h2><p class="sub">Поля, отмеченные звёздочкой, обязательны.</p>
+<form id="candidateForm"><div class="fields">
+<div class="field"><label for="first">Имя *</label><input id="first" name="first" autocomplete="given-name" placeholder="Твоё имя" required maxlength="60"></div>
+<div class="field"><label for="last">Фамилия *</label><input id="last" name="last" autocomplete="family-name" placeholder="Твоя фамилия" required maxlength="60"></div>
+<div class="field"><label for="middle">Отчество</label><input id="middle" name="middle" placeholder="Если есть" maxlength="60"></div>
+<div class="field"><label for="birth">Дата рождения *</label><input id="birth" name="birth" type="date" required></div>
+<div class="field full"><label for="telegram">Telegram username *</label><input id="telegram" name="telegram" placeholder="@username" required maxlength="40" pattern="@?[A-Za-z0-9_]{5,32}"></div>
+</div>
+<label class="consent"><input id="agree" type="checkbox" required><span>Я согласен(на) на обработку указанных выше данных исключительно для рассмотрения моей заявки Nerirka#2. Я понимаю, что данные будут доступны уполномоченным администраторам и не должны использоваться для других целей. <a href="#privacy">Подробнее</a>.</span></label>
+<button id="submit" type="submit" disabled>Отправить заявку</button><p class="hint">Демонстрационная версия интерфейса. Перед приёмом реальных заявок нужно подключить серверную обработку и Telegram-уведомления.</p><div class="status" id="status" role="status"></div>
+</form></div></section>
+<footer class="footer" id="privacy">NERIRKA#2 · Candidate Portal · Версия 0.1</footer>
+</main>
+<script>
+const form=document.getElementById('candidateForm'),agree=document.getElementById('agree'),submit=document.getElementById('submit'),statusBox=document.getElementById('status');
+agree.addEventListener('change',()=>submit.disabled=!agree.checked);
+form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity()||!agree.checked)return;statusBox.style.display='block';statusBox.textContent='Интерфейс готов. Для реальной отправки заявки необходимо подключить сервер и Telegram-бота. Сейчас введённые данные никуда не отправляются.';});
+const birth=document.getElementById('birth');const today=new Date().toISOString().slice(0,10);birth.max=today;
+</script></body></html>
