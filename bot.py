@@ -159,7 +159,7 @@ async def create_application(request: Request):
             raise HTTPException(status_code=422, detail="Формат файла не совпадает с изображением")
         raw_name = data.get("photo_name", "candidate-photo")
         if isinstance(raw_name, str):
-            photo_name = raw_name.replace("\\\\", "/").split("/")[-1][:100] or "candidate-photo"
+            photo_name = raw_name.replace("\\", "/").split("/")[-1][:100] or "candidate-photo"
 
     row = await pool.fetchrow(
         """INSERT INTO candidate_applications
